@@ -1,6 +1,7 @@
 from flask import Flask
 from config import config
 from flask_mysqldb import MySQL
+from flask_cors import CORS
 
 mysql = MySQL()
 
@@ -9,6 +10,7 @@ def create_app():
     app.config.from_object(config)
 
     mysql.init_app(app)
+    CORS(app)
 
     from controllers.controladorAlumno import controladorAlumnoBP
     app.register_blueprint(controladorAlumnoBP)

@@ -37,9 +37,8 @@ def consultaAll():
 
 
 # Ruta para eliminar un alumno
-@controladorAlumnoBP.route('/eliminarAlumno', methods=['PUT'])
-def borrar():
-    id = request.form.get('id', '').strip()
+@controladorAlumnoBP.route('/eliminarAlumno/<int:id>', methods=['PUT'])
+def borrar(id):
 
     try:
         softDeleteEstudiante(id)
